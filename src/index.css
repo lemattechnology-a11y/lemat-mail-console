@@ -24,10 +24,10 @@
 
   --field: #fffdf9;
 
-  --primary: #db2d54;
-  --primary-hover: #c12148;
+  --primary: #0e7c66;
+  --primary-hover: #0b6654;
   --primary-foreground: #ffffff;
-  --brand-text: #bf1f45;
+  --brand-text: #0b6654;
 
   --secondary: #efe9df;
   --secondary-foreground: #1c1a17;
@@ -40,9 +40,9 @@
   --accent: #efe9df;
   --accent-foreground: #1c1a17;
 
-  --highlight: #fbe7ea;
-  --highlight-strong: #f7d5db;
-  --highlight-foreground: #bf1f45;
+  --highlight: #e3f3ef;
+  --highlight-strong: #cbe9e1;
+  --highlight-foreground: #0b6654;
 
   --clay: #ecdcc8;
   --clay-foreground: #1c1a17;
@@ -53,7 +53,7 @@
   --ink-foreground: #f3eee7;
   --ink-muted: #b9b0a5;
   --ink-edge: rgb(255 255 255 / 0);
-  --ink-accent: #ff8199;
+  --ink-accent: #5fd6b4;
   --ink-danger: #ff9d78;
   --ink-success: #6fcf97;
   --overlay: rgb(28 26 23 / 0.45);
@@ -72,7 +72,7 @@
 
   --border: rgb(28 26 23 / 0.09);
   --input: rgb(28 26 23 / 0.16);
-  --ring: #bf1f45;
+  --ring: #0b6654;
 
   --radius: 0.75rem;
 
@@ -81,7 +81,7 @@
   --hi: rgb(255 255 255 / 0);
 
   --chart-1: #2a9d8f;
-  --chart-2: #db2d54;
+  --chart-2: #0e7c66;
   --chart-3: #d9822b;
   --chart-4: #4a3f8f;
   --chart-5: #8b7e6e;
@@ -99,10 +99,10 @@
 
   --field: #18181a;
 
-  --primary: #db2d54;
-  --primary-hover: #e8476b;
-  --primary-foreground: #ffffff;
-  --brand-text: #ff8199;
+  --primary: #2bb894;
+  --primary-hover: #4fcaa9;
+  --primary-foreground: #06231b;
+  --brand-text: #5fd6b4;
 
   --secondary: #2a2a2e;
   --secondary-foreground: #f2f2f3;
@@ -115,9 +115,9 @@
   --accent: #2a2a2e;
   --accent-foreground: #f2f2f3;
 
-  --highlight: #2f1a21;
-  --highlight-strong: #45212d;
-  --highlight-foreground: #ff8199;
+  --highlight: #12302a;
+  --highlight-strong: #173a31;
+  --highlight-foreground: #5fd6b4;
 
   --clay: #33291f;
   --clay-foreground: #f2f2f3;
@@ -128,7 +128,7 @@
   --ink-foreground: #f2f2f3;
   --ink-muted: #ababb1;
   --ink-edge: rgb(255 255 255 / 0.07);
-  --ink-accent: #ff8199;
+  --ink-accent: #5fd6b4;
   --ink-danger: #ff9d78;
   --ink-success: #6fcf97;
   --overlay: rgb(0 0 0 / 0.7);
@@ -147,7 +147,7 @@
 
   --border: rgb(255 255 255 / 0.08);
   --input: rgb(255 255 255 / 0.14);
-  --ring: #ff8199;
+  --ring: #5fd6b4;
 
   --shadow-c: rgb(0 0 0 / 0.72);
   --shadow-c2: rgb(0 0 0 / 0.3);
@@ -237,7 +237,7 @@
   --shadow-lift: inset 0 1px 0 var(--hi), 0 2px 4px var(--shadow-c2), 0 22px 40px -22px var(--shadow-c);
   --shadow-pop: inset 0 1px 0 var(--hi), 0 2px 6px var(--shadow-c2), 0 26px 50px -16px var(--shadow-c);
   --shadow-ink: inset 0 0 0 1px var(--ink-edge), 0 2px 6px var(--shadow-c2), 0 26px 50px -16px var(--shadow-c);
-  --shadow-primary: 0 8px 20px -12px rgb(219 45 84 / 0.8);
+  --shadow-primary: 0 8px 20px -12px rgb(14 124 102 / 0.8);
 
   --font-sans:
     'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

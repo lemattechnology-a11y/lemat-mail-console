@@ -97,6 +97,17 @@ export default function LoginPage() {
           </Button>
         </form>
       </div>
+      <p className="relative mt-6 text-center text-xs text-dim">
+        {t('login.sourceNote', 'Based on Stalwart (AGPL-3.0).')}{' '}
+        <a
+          href="https://github.com/lemattechnology-a11y/lemat-mail-console"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-foreground"
+        >
+          {t('login.sourceLink', 'Source code')}
+        </a>
+      </p>
     </div>
   );
 }

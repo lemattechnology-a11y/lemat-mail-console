@@ -1,11 +1,11 @@
 {
   "name": "stalwart-webui",
   "private": true,
-  "version": "2.1.3",
+  "version": "2.1.3-lemat.1",
   "stalwart": {
     "minServerVersion": "1.0.0"
   },
-  "description": "Stalwart WebUI",
+  "description": "Lemat Mail Console (based on Stalwart WebUI)",
   "type": "module",
   "scripts": {
     "dev": "vite",

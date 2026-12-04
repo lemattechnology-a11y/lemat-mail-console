@@ -1,3 +1,11 @@
+# Lemat Mail Console
+
+The administration and account web interface of **Lemat Mail**, run on the Lemat Mail server.
+
+This is a modified version of the [Stalwart WebUI](https://github.com/stalwartlabs/webui) by Stalwart Labs LLC, distributed under the **GNU Affero General Public License v3.0** (see `LICENSES/AGPL-3.0-only.txt`). Lemat Technology uses it under the AGPL only, not the Stalwart Enterprise License. Changes from upstream: the name, logo, colours, page titles, the authenticator-app issuer, and a source-code link on the sign-in page. Build with `./build.sh`; the result is `.ignore/webui.zip`, published as a release of this repository.
+
+---
+
 <p align="center">
     <a href="https://stalw.art">
     <img src="./img/logo-red.svg" height="150">
