@@ -164,12 +164,8 @@
     "seconds": "Seconds"
   },
   "enterprise": {
-    "featureDisabled": "This feature requires an Enterprise license.",
-    "featureHint": "Enterprise feature",
-    "trialTitle": "Unlock Enterprise Features",
-    "trialDescription": "Get access to advanced features including multi-tenancy, AI-powered spam filtering, alerts, and more.",
-    "trialButton": "Start 30-Day Free Trial",
-    "whyNotFree": "Why is this not free?"
+    "featureDisabled": "This setting is not available in this edition.",
+    "featureHint": "Not available in this edition"
   },
   "errorBoundary": {
     "title": "Something went wrong",
@@ -770,5 +766,16 @@
     "search": "Search",
     "searchLabel": "Search {{label}}",
     "noMatch": "No entries match “{{search}}”."
+  },
+  "lemat": {
+    "adminLinks": "Lemat Mail admin",
+    "deleted": "Deleted mail",
+    "delivery": "Mail delivery & queue",
+    "history": "Delivery history",
+    "logs": "Server logs",
+    "notHereBody": "This part is not included in Lemat Mail Console. The Lemat Mail admin has its own pages for server status, delivery history, logs, the mail queue and deleted mail.",
+    "notHereTitle": "Not available in this console",
+    "openAdmin": "Open Lemat Mail admin",
+    "server": "Server dashboard"
   }
 }

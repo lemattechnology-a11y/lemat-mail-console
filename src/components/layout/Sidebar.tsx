@@ -7,11 +7,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Lock } from 'lucide-react';
+import { ChevronRight, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { DynamicIcon } from '@/components/common/DynamicIcon';
-import { EnterpriseUpsell } from '@/components/common/EnterpriseUpsell';
+import { LEMAT_ADMIN_PAGES, lematAdminUrl } from '@/lib/lematAdmin';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useUIStore } from '@/stores/uiStore';
@@ -48,14 +48,8 @@ function NavLink({ node, depth }: { node: Extract<NavNode, { kind: 'link' }>; de
   );
   const className = cn(itemClass, itemSize(depth));
 
-  if (nav.isLocked(node.viewName)) {
-    return (
-      <button type="button" className={className} onClick={nav.openUpsell} aria-describedby={nav.lockedHintId}>
-        {content}
-        <Lock aria-hidden="true" className="ml-auto h-3 w-3 text-muted-foreground" />
-      </button>
-    );
-  }
+  // pages the server does not offer without a licence are left out (see "Lemat Mail admin" below)
+  if (nav.isLocked(node.viewName)) return null;
 
   return (
     <Link
@@ -83,7 +77,7 @@ function NavContainer({ node, depth }: { node: Extract<NavNode, { kind: 'contain
     if (containsActive) setOpen(true);
   }
 
-  if (!someLink(node.children, nav.isVisible)) return null;
+  if (!someLink(node.children, (v) => nav.isVisible(v) && !nav.isLocked(v))) return null;
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
@@ -167,7 +161,6 @@ export function Sidebar() {
   const sidebarOpen = useUIStore((s) => s.sidebarOpen);
   const setSidebarOpen = useUIStore((s) => s.setSidebarOpen);
   const { layouts, isVisible, isLocked } = useLayoutNavigation();
-  const [upsellOpen, setUpsellOpen] = useState(false);
   const lockedHintId = useId();
 
   useEffect(() => {
@@ -185,7 +178,7 @@ export function Sidebar() {
     activeViewName: activeViewName(nodes, pathname, layout.name),
     isVisible,
     isLocked,
-    openUpsell: () => setUpsellOpen(true),
+    openUpsell: () => undefined,
     lockedHintId,
   };
 
@@ -201,9 +194,6 @@ export function Sidebar() {
         aria-label={t('sidebar.label', 'Sidebar')}
         className="fixed bottom-3 left-3 top-16 z-30 flex w-60 flex-col tile overflow-hidden"
       >
-        <span id={lockedHintId} className="sr-only">
-          {t('enterprise.featureHint', 'Enterprise feature')}
-        </span>
         <div className="flex-1 overflow-y-auto py-2.5 [scrollbar-width:thin]">
           <nav aria-label={layout.name} className="flex flex-col gap-0.5 px-2.5">
             <SidebarNavContext value={nav}>
@@ -212,9 +202,24 @@ export function Sidebar() {
           </nav>
         </div>
 
-        {layouts.length > 1 && <SectionSwitcher layouts={layouts} activeSection={activeSection} />}
+        <div className="border-t border-input px-2.5 py-2">
+          <p className="px-3 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            {t('lemat.adminLinks', 'Lemat Mail admin')}
+          </p>
+          <ul className="flex flex-col gap-0.5">
+            {LEMAT_ADMIN_PAGES.map((p) => (
+              <li key={p.tab}>
+                <a href={lematAdminUrl(p.tab)} target="_blank" rel="noopener noreferrer" className={cn(itemClass, itemSize(0))}>
+                  <DynamicIcon name={p.icon} className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{t(p.key, p.label)}</span>
+                  <ExternalLink aria-hidden="true" className="ml-auto h-3 w-3 shrink-0 text-muted-foreground" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <EnterpriseUpsell open={upsellOpen} onClose={() => setUpsellOpen(false)} />
+        {layouts.length > 1 && <SectionSwitcher layouts={layouts} activeSection={activeSection} />}
       </aside>
     </>
   );
