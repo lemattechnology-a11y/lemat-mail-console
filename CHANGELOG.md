@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
-## [2.1.3-lemat.1] - 2026-12-04
+## [2.1.4-lemat.1] - 2026-12-04
 
 ### Changed
 - Lemat Mail Console branding: name, logo, Lemat colours, page titles and authenticator issuer, based on Stalwart WebUI 2.1.3 (AGPL-3.0). The sign-in page links to this source code.
