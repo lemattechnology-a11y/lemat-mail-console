@@ -1,0 +1,28 @@
+name: Release on merge
+
+# When main's package.json version has no tag yet, tag it and run the release build.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Tag and build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          if git rev-parse -q --verify "refs/tags/$v" >/dev/null; then echo "$v already tagged"; exit 0; fi
+          git tag "$v" && git push origin "$v"
+          # tags pushed with this token do not start other workflows, so start the build directly
+          gh workflow run build.yml --ref "$v"

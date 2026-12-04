@@ -2,7 +2,9 @@
 
 The administration and account web interface of **Lemat Mail**, run on the Lemat Mail server.
 
-This is a modified version of the [Stalwart WebUI](https://github.com/stalwartlabs/webui) by Stalwart Labs LLC, distributed under the **GNU Affero General Public License v3.0** (see `LICENSES/AGPL-3.0-only.txt`). Lemat Technology uses it under the AGPL only, not the Stalwart Enterprise License. Changes from upstream: the name, logo, colours, page titles, the authenticator-app issuer, and a source-code link on the sign-in page. Build with `./build.sh`; the result is `.ignore/webui.zip`, published as a release of this repository.
+This is a modified version of the [Stalwart WebUI](https://github.com/stalwartlabs/webui) by Stalwart Labs LLC, distributed under the **GNU Affero General Public License v3.0** (see `LICENSES/AGPL-3.0-only.txt`). Lemat Technology uses it under the AGPL. The build also carries, unchanged, the few upstream files marked `LicenseRef-SEL` (Stalwart Enterprise License): as in Stalwart's own release, those pages only work on a licensed server and are not unlocked here. Changes from upstream: the name, logo, colours, page titles, the authenticator-app issuer, and a source-code link on the sign-in page. Build with `./build.sh`; the result is `.ignore/webui.zip`, published as a release of this repository.
+
+**Updates.** Each month `.github/workflows/upstream-sync.yml` merges the newest Stalwart WebUI release and opens a pull request (or an issue when a file needs merging by hand). Merging the pull request tags and releases it (`release-on-merge.yml`). The live server switches when lemat-mail-infra points `stalwart/plan.ndjson` at the new release. Our version is upstream's with the patch number + 1 and `-lemat.N`, because Stalwart only installs a higher version.
 
 ---
 

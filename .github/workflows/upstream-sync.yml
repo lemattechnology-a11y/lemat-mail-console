@@ -1,0 +1,96 @@
+name: Upstream sync
+
+# Monthly: bring the newest Stalwart WebUI release into Lemat Mail Console as a pull request.
+# Merging that pull request releases it (release-on-merge.yml); the live server takes it when
+# lemat-mail-infra's stalwart/plan.ndjson points at the new release.
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Merge the newest upstream release
+        id: sync
+        env:
+          DRY_RUN: '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set +e
+          bash .github/sync/upstream-sync.sh
+          code=$?
+          set -e
+          [ "$code" = 0 ] || [ "$code" = 3 ] || exit "$code"
+
+      - name: Check the merged console builds
+        if: steps.sync.outputs.status == 'ready'
+        run: |
+          npm ci
+          npm run typecheck
+          npx eslint src/
+          npm run build
+          grep -q "Lemat Mail Console" dist/index.html
+
+      - name: Open the pull request
+        if: steps.sync.outputs.status == 'ready'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.sync.outputs.branch }}
+          UPSTREAM: ${{ steps.sync.outputs.upstream }}
+          VERSION: ${{ steps.sync.outputs.version }}
+        run: |
+          if gh pr list --head "$BRANCH" --state open --json number -q '.[0].number' | grep -q .; then
+            echo "pull request for $BRANCH already open"; exit 0
+          fi
+          git push -f origin "$BRANCH"
+          # GitHub may not let workflows open pull requests (repo setting); then open an issue with a link instead
+          gh pr create --base main --head "$BRANCH" \
+            --title "Lemat Mail Console $VERSION (Stalwart WebUI $UPSTREAM)" \
+            --body "Brings in [Stalwart WebUI $UPSTREAM](https://github.com/stalwartlabs/webui/releases/tag/$UPSTREAM). The Lemat Mail Console branding was kept and the console builds.
+
+          Merging releases **v$VERSION** (release-on-merge). It goes live when lemat-mail-infra \`stalwart/plan.ndjson\` points at \`https://github.com/lemattechnology-a11y/lemat-mail-console/releases/download/v$VERSION/webui.zip\`.
+
+          Check upstream's release notes before merging." && exit 0
+          title="Lemat Mail Console $VERSION is ready (Stalwart WebUI $UPSTREAM)"
+          gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number' | grep -q . && exit 0
+          gh issue create --title "$title" --body "Branch \`$BRANCH\` brings in [Stalwart WebUI $UPSTREAM](https://github.com/stalwartlabs/webui/releases/tag/$UPSTREAM) with the Lemat Mail Console branding, and it builds.
+
+          [Open the pull request](https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1). Merging it releases **v$VERSION**; it goes live when lemat-mail-infra \`stalwart/plan.ndjson\` points at that release."
+
+      - name: Ask for a manual merge
+        if: steps.sync.outputs.status == 'conflict'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: ${{ steps.sync.outputs.upstream }}
+          CONFLICTS: ${{ steps.sync.outputs.conflicts }}
+        run: |
+          title="Stalwart WebUI $UPSTREAM needs a manual merge"
+          if gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number' | grep -q .; then
+            echo "issue already open"; exit 0
+          fi
+          gh issue create --title "$title" --body "The monthly sync could not merge [Stalwart WebUI $UPSTREAM](https://github.com/stalwartlabs/webui/releases/tag/$UPSTREAM) by itself.
+
+          Files to merge by hand: \`$CONFLICTS\`
+
+          Locally: \`UPSTREAM_URL=https://github.com/stalwartlabs/webui.git DRY_RUN=1 bash .github/sync/upstream-sync.sh\`, fix the files listed, keep the Lemat Mail Console branding, then open a pull request."
